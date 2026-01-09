@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Restaurante Los Gaete</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f5f5f5;
+      color: #333;
+    }
+    .page {
+      min-height: 100vh;
+      display: none;
+      padding: 40px 20px;
+    }
+    .page.active {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+    }
+    h2 {
+      font-size: 2rem;
+      margin-top: 30px;
+    }
+    p {
+      max-width: 600px;
+      font-size: 1.1rem;
+    }
+    button {
+      margin-top: 30px;
+      padding: 12px 30px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 30px;
+      background-color: #8b0000;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #a00000;
+    }
+    .menu {
+      width: 100%;
+      max-width: 700px;
+    }
+    .menu-item {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px dashed #ccc;
+      padding: 10px 0;
+      font-size: 1.1rem;
+    }
+    .price {
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PORTADA -->
+  <section id="portada" class="page active">
+    <h1>Restaurante Los Gaete</h1>
+    <p>
+      Bienvenidos a <strong>Los Gaete</strong>, un lugar donde la tradición, el sabor
+      y la buena mesa se unen para entregarte una experiencia única.
+    </p>
+    <button onclick="mostrarMenu()">Ver Menú</button>
+  </section>
+
+  <!-- MENU -->
+  <section id="menu" class="page">
+    <h1>Nuestra Carta</h1>
+
+    <div class="menu">
+      <h2>Entradas</h2>
+      <div class="menu-item"><span>Empanadas de Pino</span><span class="price">$3.000</span></div>
+      <div class="menu-item"><span>Tabla de Quesos</span><span class="price">$6.500</span></div>
+
+      <h2>Platos Principales</h2>
+      <div class="menu-item"><span>Asado de Tira</span><span class="price">$12.000</span></div>
+      <div class="menu-item"><span>Pastel de Choclo</span><span class="price">$8.500</span></div>
+      <div class="menu-item"><span>Pescado del Día</span><span class="price">$10.000</span></div>
+
+      <h2>Bebidas</h2>
+      <div class="menu-item"><span>Bebidas</span><span class="price">$2.000</span></div>
+      <div class="menu-item"><span>Jugos Naturales</span><span class="price">$2.500</span></div>
+      <div class="menu-item"><span>Vino de la Casa</span><span class="price">$3.500</span></div>
+    </div>
+
+    <button onclick="mostrarPortada()">Volver a Portada</button>
+  </section>
+
+  <script>
+    function mostrarMenu() {
+      document.getElementById('portada').classList.remove('active');
+      document.getElementById('menu').classList.add('active');
+    }
+
+    function mostrarPortada() {
+      document.getElementById('menu').classList.remove('active');
+      document.getElementById('portada').classList.add('active');
+    }
+  </script>
+
+</body>
+</html>
